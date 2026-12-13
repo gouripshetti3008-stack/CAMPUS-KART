@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace Dashboard — CampusKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell" id="appShell">
+    <div class="app-content">
+      <main class="app-main" id="appPageContent">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner" aria-label="Welcome banner">
+          <div>
+            <h2 id="welcomeHeading">Welcome back, Student!</h2>
+            <p id="welcomeSubtext">
+              Explore affordable campus gear, track your listings, and respond to student buying requests — all priced in Indian Rupees (₹).
+            </p>
+          </div>
+          <div class="welcome-actions">
+            <a href="explore.html" class="btn btn-white">Explore Marketplace</a>
+            <a href="sell-product.html" class="btn btn-glass">+ List an Item</a>
+          </div>
+        </section>
+
+        <!-- Summary Stats -->
+        <section class="stats-row" aria-label="Dashboard summary stats">
+          <div class="stat-card">
+            <div class="stat-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+            </div>
+            <div>
+              <strong id="statAvailableCount">0</strong>
+              <span>Available on Campus</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            </div>
+            <div>
+              <strong id="statMyListingsCount">0</strong>
+              <span>My Listed Items</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <strong id="statPendingRequests">0</strong>
+              <span>Pending Requests</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5h12M6 10h12M14 5a4.5 4.5 0 0 1 0 9H7l8 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <strong id="statLowestPrice">₹100</strong>
+              <span>Deals Starting From</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Search Bar -->
+        <form class="dash-search-bar" id="dashSearchForm" role="search">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="dashSearchInput"
+              class="search-input"
+              placeholder="Search Engineering Math, Java book, calculator, backpack, laptop..."
+              aria-label="Search marketplace products"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Search Products</button>
+        </form>
+
+        <!-- Product Categories -->
+        <section class="dash-section" aria-label="Product categories">
+          <div class="dash-section-header">
+            <h2>Browse by Category</h2>
+            <a href="explore.html" class="text-link">View all products &rarr;</a>
+          </div>
+          <div class="categories-grid" id="dashCategoriesGrid"></div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="dash-section" aria-label="Featured products">
+          <div class="dash-section-header">
+            <h2>Featured Products</h2>
+            <a href="explore.html" class="text-link">See all &rarr;</a>
+          </div>
+          <div class="dash-products-grid" id="featuredProductsGrid"></div>
+        </section>
+
+        <!-- Recently Added Products -->
+        <section class="dash-section" aria-label="Recently added products">
+          <div class="dash-section-header">
+            <h2>Recently Added</h2>
+            <a href="explore.html?sort=newest" class="text-link">Browse newest &rarr;</a>
+          </div>
+          <div class="dash-products-grid" id="recentProductsGrid"></div>
+        </section>
+
+        <!-- Recommended Products -->
+        <section class="dash-section" aria-label="Recommended products">
+          <div class="dash-section-header">
+            <h2>Recommended for Your Semester</h2>
+            <a href="explore.html" class="text-link">Explore deals &rarr;</a>
+          </div>
+          <div class="dash-products-grid" id="recommendedProductsGrid"></div>
+        </section>
+
+        <!-- User Profile Quick Section -->
+        <section class="dash-profile-strip" aria-label="User profile summary">
+          <div class="dash-profile-info">
+            <img src="../images/avatar-student.svg" alt="Student avatar" class="dash-profile-avatar" id="dashProfileAvatar" />
+            <div>
+              <h3 style="margin:0;font-family:var(--font-display);color:var(--navy-900)" id="dashProfileName">Ananya Patel</h3>
+              <p style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--text-secondary)" id="dashProfileMeta">
+                National Institute of Technology &bull; CK2024089
+              </p>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            <a href="my-listings.html" class="btn btn-outline-navy btn-sm">My Listings</a>
+            <a href="requests.html" class="btn btn-outline-navy btn-sm">Buying Requests</a>
+            <a href="profile.html" class="btn btn-primary btn-sm">Manage Profile</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/marketplace.js"></script>
+</body>
+</html>

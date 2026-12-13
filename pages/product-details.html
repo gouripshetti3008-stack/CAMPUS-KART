@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — CampusKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell" id="appShell">
+    <div class="app-content">
+      <main class="app-main" id="appPageContent">
+        <div class="breadcrumb-row">
+          <a href="explore.html" class="btn btn-outline-navy btn-sm">&larr; Back to Marketplace</a>
+        </div>
+
+        <section id="productDetailsContainer"></section>
+
+        <section class="dash-section" id="relatedSection">
+          <div class="dash-section-header">
+            <h2>More Campus Finds</h2>
+            <a href="explore.html" class="text-link">View all &rarr;</a>
+          </div>
+          <div class="dash-products-grid" id="relatedProductsGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/product-details.js"></script>
+</body>
+</html>

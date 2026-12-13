@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration — CampusKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a href="../index.html" class="brand" aria-label="CampusKart Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#ck-reg-grad)" />
+            <path d="M11 14.5C11 13.6716 11.6716 13 12.5 13H23.5C24.3284 13 25 13.6716 25 14.5V24C25 25.6569 23.6569 27 22 27H14C12.3431 27 11 25.6569 11 24V14.5Z" stroke="white" stroke-width="2" stroke-linejoin="round" />
+            <path d="M14.5 13V11.5C14.5 9.567 16.067 8 18 8C19.933 8 21.5 9.567 21.5 11.5V13" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18" cy="20" r="2.2" fill="#DDD6FE" />
+            <defs><linearGradient id="ck-reg-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#0F214D"/><stop offset="1" stop-color="#6D28D9"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">Campus<span class="brand-accent">Kart</span></span>
+      </a>
+      <div class="nav-actions" style="display:flex">
+        <a href="../index.html" class="btn btn-ghost">Back to Home</a>
+        <a href="login.html" class="btn btn-outline-navy">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-shell auth-shell-wide">
+      <aside class="auth-aside">
+        <div>
+          <span class="auth-aside-badge">Join CampusKart</span>
+          <h1>Start Buying &amp; Selling on Campus</h1>
+          <p>Create your student marketplace profile to list textbooks, calculators, electronics, and dorm gear in minutes.</p>
+
+          <ul class="auth-perks">
+            <li>
+              <span class="auth-perk-icon">✓</span>
+              <span>List used items free with INR (₹) pricing</span>
+            </li>
+            <li>
+              <span class="auth-perk-icon">✓</span>
+              <span>Direct campus requests from fellow students</span>
+            </li>
+            <li>
+              <span class="auth-perk-icon">✓</span>
+              <span>Save thousands of rupees every semester</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="auth-demo-note">
+          <strong>Secure Campus Accounts:</strong> Passwords are encrypted with BCrypt and stored securely in the CampusKart MySQL database.
+        </div>
+      </aside>
+
+      <section class="auth-form-panel" aria-labelledby="registerHeading">
+        <h2 id="registerHeading">Student Registration</h2>
+        <p class="auth-form-subtitle">Fill in your college details to create your CampusKart profile.</p>
+
+        <form id="registerForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regFullName" class="form-label">Full Name</label>
+              <input type="text" id="regFullName" class="form-control" placeholder="e.g., Aarav Sharma" />
+              <span class="field-error" id="regFullNameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail" class="form-label">College Email</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="e.g., aarav@college.edu.in" />
+              <span class="field-error" id="regEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regStudentId" class="form-label">Student ID</label>
+              <input type="text" id="regStudentId" class="form-control" placeholder="e.g., CK2026104" />
+              <span class="field-error" id="regStudentIdError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPhone" class="form-label">Phone Number</label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="e.g., 9876543210" />
+              <span class="field-error" id="regPhoneError"></span>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="regCollege" class="form-label">College Name</label>
+              <input type="text" id="regCollege" class="form-control" placeholder="e.g., National Institute of Technology" />
+              <span class="field-error" id="regCollegeError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword" class="form-label">Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="regPassword"
+                  class="form-control"
+                  placeholder="Min 6 characters"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-toggle-password="regPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+              </div>
+              <span class="field-error" id="regPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="regConfirmPassword"
+                  class="form-control"
+                  placeholder="Re-enter password"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-toggle-password="regConfirmPassword"
+                  aria-label="Show confirm password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+              </div>
+              <span class="field-error" id="regConfirmPasswordError"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full" style="margin-top: 1.25rem;">
+            Register Student Account
+          </button>
+        </form>
+
+        <p class="auth-footer-switch">
+          Already have an account? <a href="login.html" class="text-link">Login here</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

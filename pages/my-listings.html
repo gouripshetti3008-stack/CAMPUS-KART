@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Listings — CampusKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell" id="appShell">
+    <div class="app-content">
+      <main class="app-main" id="appPageContent">
+        <div class="dash-section-header" style="margin-bottom:1.4rem;">
+          <div>
+            <h2 style="margin:0;">Products You Listed</h2>
+            <p class="results-summary" id="myListingsSummary" style="margin-top:0.25rem;">Loading your listings...</p>
+          </div>
+          <a href="sell-product.html" class="btn btn-primary">+ Upload New Product</a>
+        </div>
+
+        <div class="listings-grid" id="myListingsGrid"></div>
+
+        <div class="empty-state hidden" id="myListingsEmpty">
+          <h3>You have not listed any products yet</h3>
+          <p>Turn unused textbooks, calculators, or electronics into quick cash on campus.</p>
+          <a href="sell-product.html" class="btn btn-primary">Create Your First Listing</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Listing Modal -->
+  <div class="modal-backdrop hidden" id="editListingModal" role="dialog" aria-modal="true" aria-labelledby="editModalHeading">
+    <div class="modal-card" style="padding:1.75rem;max-width:540px;">
+      <button type="button" class="modal-close" id="closeEditModalBtn" aria-label="Close edit modal">✕</button>
+      <h2 id="editModalHeading" style="margin:0 0 0.35rem;font-family:var(--font-display);color:var(--navy-900);">
+        Edit Product Details
+      </h2>
+      <p class="panel-subtitle" style="margin-bottom:1.15rem;">Update your listing information and INR price.</p>
+
+      <form id="editListingForm">
+        <input type="hidden" id="editProductId" />
+        <div class="form-group">
+          <label for="editName" class="form-label">Product Name</label>
+          <input type="text" id="editName" class="form-control" required />
+        </div>
+        <div class="form-grid" style="margin-bottom:1rem;">
+          <div class="form-group">
+            <label for="editCategory" class="form-label">Category</label>
+            <select id="editCategory" class="form-control">
+              <option value="Books">Books</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Calculators">Calculators</option>
+              <option value="Stationery">Stationery</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editCondition" class="form-label">Condition</label>
+            <select id="editCondition" class="form-control">
+              <option value="Mint">Mint</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editPrice" class="form-label">Price (INR ₹)</label>
+          <input type="number" id="editPrice" class="form-control" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="editDescription" class="form-label">Description</label>
+          <textarea id="editDescription" class="form-control" rows="3" required></textarea>
+        </div>
+        <div style="display:flex;gap:0.7rem;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline-navy" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/my-listings.js"></script>
+</body>
+</html>

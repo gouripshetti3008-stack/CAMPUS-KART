@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile — CampusKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell" id="appShell">
+    <div class="app-content">
+      <main class="app-main" id="appPageContent">
+        <div class="profile-layout">
+          <!-- Left Profile Summary Card -->
+          <aside class="profile-card" aria-label="Student profile card">
+            <img src="../images/avatar-student.svg" alt="Profile picture" class="profile-avatar-lg" id="profileAvatarImg" />
+            <label for="avatarFileInput" class="btn btn-outline-navy btn-sm" style="margin-bottom:0.75rem;cursor:pointer;">
+              Change Photo
+            </label>
+            <input type="file" id="avatarFileInput" accept="image/*" class="sr-only" />
+
+            <h2 style="margin:0;font-family:var(--font-display);color:var(--navy-900);" id="profileDisplayName">Ananya Patel</h2>
+            <p style="margin:0.25rem 0 0;font-size:0.86rem;color:var(--purple-700);font-weight:600;" id="profileDisplayDept">
+              B.Tech Computer Science • 3rd Year
+            </p>
+
+            <div class="profile-detail-list">
+              <div class="profile-detail-item">
+                <span>College Name</span>
+                <strong id="profileDisplayCollege">National Institute of Technology</strong>
+              </div>
+              <div class="profile-detail-item">
+                <span>Student ID</span>
+                <strong id="profileDisplayStudentId">CK2024089</strong>
+              </div>
+              <div class="profile-detail-item">
+                <span>College Email</span>
+                <strong id="profileDisplayEmail">ananya.patel@campus.edu.in</strong>
+              </div>
+              <div class="profile-detail-item">
+                <span>Phone Number</span>
+                <strong id="profileDisplayPhone">+91 98765 43210</strong>
+              </div>
+              <div class="profile-detail-item">
+                <span>Campus Area</span>
+                <strong id="profileDisplayArea">Kaveri Hostel • North Campus</strong>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.6rem;">
+              <button type="button" class="btn btn-primary btn-full" id="toggleEditProfileBtn">Edit Profile</button>
+              <button type="button" class="btn btn-danger-soft btn-full" id="profileLogoutBtn">Logout</button>
+            </div>
+          </aside>
+
+          <!-- Right Column: Edit Form & My Listings -->
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <section class="panel-card hidden" id="editProfileCard" aria-labelledby="editProfileHeading">
+              <h2 id="editProfileHeading">Edit Profile Details</h2>
+              <p class="panel-subtitle">Changes update your local demo profile across CampusKart.</p>
+
+              <form id="editProfileForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="profFullName" class="form-label">Student Name</label>
+                    <input type="text" id="profFullName" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profStudentId" class="form-label">Student ID</label>
+                    <input type="text" id="profStudentId" class="form-control" required />
+                  </div>
+                  <div class="form-group form-group-full">
+                    <label for="profCollege" class="form-label">College Name</label>
+                    <input type="text" id="profCollege" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profDept" class="form-label">Department &amp; Year</label>
+                    <input type="text" id="profDept" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profArea" class="form-label">Hostel / Campus Area</label>
+                    <input type="text" id="profArea" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profEmail" class="form-label">College Email</label>
+                    <input type="email" id="profEmail" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profPhone" class="form-label">Phone Number</label>
+                    <input type="tel" id="profPhone" class="form-control" required />
+                  </div>
+                </div>
+                <div style="display:flex;gap:0.75rem;margin-top:1.2rem;">
+                  <button type="submit" class="btn btn-primary">Save Profile</button>
+                  <button type="button" class="btn btn-outline-navy" id="cancelEditProfileBtn">Cancel</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel-card" aria-labelledby="profileListingsHeading">
+              <div class="dash-section-header">
+                <h2 id="profileListingsHeading">My Listings</h2>
+                <div style="display:flex;gap:0.75rem;">
+                  <a href="my-listings.html" class="text-link">Manage all &rarr;</a>
+                  <a href="sell-product.html" class="btn btn-primary btn-sm">+ Add Item</a>
+                </div>
+              </div>
+              <div class="dash-products-grid" id="profileMyListingsGrid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

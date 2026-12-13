@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buying Requests — CampusKart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell" id="appShell">
+    <div class="app-content">
+      <main class="app-main" id="appPageContent">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+          <div class="requests-tabs" role="tablist" aria-label="Buying request views">
+            <button type="button" class="filter-pill active" data-req-tab="received" role="tab" aria-selected="true">
+              Received Requests (<span id="receivedCount">0</span>)
+            </button>
+            <button type="button" class="filter-pill" data-req-tab="sent" role="tab" aria-selected="false">
+              Sent Requests (<span id="sentCount">0</span>)
+            </button>
+          </div>
+          <a href="explore.html" class="btn btn-outline-navy btn-sm">Browse More Items</a>
+        </div>
+
+        <section class="requests-list" id="requestsList" aria-live="polite"></section>
+
+        <div class="empty-state hidden" id="requestsEmptyState">
+          <h3>No buying requests in this tab</h3>
+          <p>Browse campus listings to send a request, or list an item to receive offers from students.</p>
+          <a href="explore.html" class="btn btn-primary">Explore Products</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/requests.js"></script>
+</body>
+</html>
